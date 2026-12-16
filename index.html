@@ -21,8 +21,6 @@
             justify-content: space-between;
             align-items: center;
             margin-bottom: 20px;
-            flex-wrap: wrap;
-            gap: 10px;
         }
         h1 {
             color: #CC0000;
@@ -173,14 +171,6 @@
         }
         .btn-admin:hover { background-color: #555555; }
         
-        .btn-contact {
-            background-color: #0066CC;
-            color: #FFFFFF;
-            border: 1px solid #004080;
-            font-weight: bold;
-        }
-        .btn-contact:hover { background-color: #0052A3; }
-
         .back-btn { margin-bottom: 15px; margin-right: 5px; display: inline-block; }
         .share-btn { color: #0066CC; font-weight: bold; }
         .delete-btn { color: #CC0000; }
@@ -310,26 +300,19 @@
         }
         .image-modal-mode { cursor: zoom-out; }
         .modal-content { max-width: 90%; max-height: 90%; box-shadow: 0 0 20px rgba(255,255,255,0.2); border-radius: 4px; }
-        .modal-box {
-            background: #fff; padding: 20px; border-radius: 8px; max-width: 500px; width: 90%; box-sizing: border-box;
-        }
         .modal-close {
             position: absolute; top: 20px; right: 25px; color: #fff;
             font-size: 35px; font-weight: bold; cursor: pointer; z-index: 3010;
         }
-        .inquiry-item {
-            background: #f9f9f9; border: 1px solid #ddd; padding: 10px; margin-bottom: 10px; border-radius: 4px; font-size: 13px;
-            position: relative;
-        }
         .hidden { display: none !important; }
+        .error-msg { color: #CC0000; font-weight: bold; padding: 10px; background: #FFE6E6; border: 1px solid #CC0000; }
     </style>
 </head>
 <body>
 
     <div class="header-bar">
         <h1 id="siteTitle">■ 321掲示板 ■</h1>
-        <div style="display:flex; gap:6px; align-items:center;">
-            <button id="btnOpenContactModal" class="btn btn-contact">📩 管理者にお問い合わせ</button>
+        <div>
             <span id="adminStatusBadge" class="admin-badge hidden">🔑 管理者モード有効中</span>
             <button id="btnAdminLogin" class="btn btn-admin">🔐 管理者ログイン</button>
             <button id="btnAdminLogout" class="btn hidden">🔓 ログアウト</button>
@@ -339,7 +322,7 @@
     <div class="container">
         <div id="lobbyScreen">
             <div id="adminNgPanel" class="menu-box hidden" style="background-color: #FFF0F0; border-left: 4px solid #CC0000;">
-                <h4 style="margin: 0 0 8px 0; color: #CC0000;">🚫 掲示板 NG設定 & 📩 お問い合わせ管理（管理者専用）</h4>
+                <h4 style="margin: 0 0 8px 0; color: #CC0000;">🚫 掲示板 NGワード・NG ID設定（管理者専用）</h4>
                 <div id="ngPanelBody">
                     <p style="font-size: 12px; color: #555; margin-bottom: 8px;">カンマ(,)区切りで非表示にしたいキーワードやIDを設定します。</p>
                     <div style="margin-bottom: 6px;">
@@ -350,12 +333,7 @@
                         <label style="font-size: 12px; font-weight: bold;">NG ID:</label><br>
                         <input type="text" id="ngIdsInput" placeholder="例: A1B2C3D4, X9Y8Z7W6" style="width:100%; font-size:12px;">
                     </div>
-                    <button class="btn btn-admin" id="btnSaveNgSettings" style="font-weight: bold; margin-bottom: 15px;">NG設定を保存する</button>
-                    
-                    <h5 style="margin: 10px 0 5px 0; border-top: 1px solid #ccc; padding-top: 10px;">📩 届いたお問い合わせ一覧</h5>
-                    <div id="inquiriesListContainer" style="max-height: 250px; overflow-y: auto; background: #fff; padding: 8px; border: 1px solid #ccc;">
-                        読み込み中...
-                    </div>
+                    <button class="btn btn-admin" id="btnSaveNgSettings" style="font-weight: bold;">NG設定を保存する</button>
                 </div>
             </div>
 
@@ -529,17 +507,17 @@
                         <div class="form-row" style="margin-bottom: 10px;">
                             <button type="button" class="btn" id="btnStartCamPhotoUser">📷 写真 (内カメラ)</button>
                             <button type="button" class="btn" id="btnStartCamPhotoEnv">📷 写真 (外カメラ)</button>
-                            <button type="button" class="btn" id="btnStartCamVideoUser">🎥 4K動画 (内カメラ・最大35s)</button>
-                            <button type="button" class="btn" id="btnStartCamVideoEnv">🎥 4K動画 (外カメラ・最大35s)</button>
+                            <button type="button" class="btn" id="btnStartCamVideoUser">🎥 動画 (内カメラ・最大35s)</button>
+                            <button type="button" class="btn" id="btnStartCamVideoEnv">🎥 動画 (外カメラ・最大35s)</button>
                             <button type="button" class="btn" id="btnStartAudioCapture">🎙️ 録音(最大60秒)</button>
                         </div>
                     </div>
 
                     <div id="cameraArea" class="media-capture-area hidden">
                         <video id="webcam" autoplay playsinline muted></video><br>
-                        <div id="recTimer" class="recording-timer hidden">🔴 4K REC: 0秒 / 35秒</div>
+                        <div id="recTimer" class="recording-timer hidden">🔴 REC: 0秒 / 35秒</div>
                         <button type="button" class="btn" id="btnShutter">📸 写真を撮影する</button>
-                        <button type="button" class="btn hidden" id="btnStartVideoRec" style="color: red;">🔴 4K動画撮影スタート</button>
+                        <button type="button" class="btn hidden" id="btnStartVideoRec" style="color: red;">🔴 動画撮影スタート</button>
                         <button type="button" class="btn hidden" id="btnStopVideoRec">■ 停止</button>
                         <button type="button" class="btn" id="btnStopCamera">中止</button>
                         <canvas id="captureCanvas" class="hidden"></canvas>
@@ -561,26 +539,6 @@
         </div>
     </div>
 
-    <div id="contactModal" class="modal" style="display:none; z-index:3500;">
-        <div class="modal-box">
-            <h3 style="margin-top:0; color:#0066CC;">📩 管理者へのお問い合わせ</h3>
-            <form id="contactForm">
-                <div style="margin-bottom:10px;">
-                    <label style="display:block; font-size:12px; font-weight:bold; margin-bottom:4px;">お名前 / 連絡先 (任意):</label>
-                    <input type="text" id="contactName" placeholder="例: 名無し / mail@example.com" style="width:100%;">
-                </div>
-                <div style="margin-bottom:10px;">
-                    <label style="display:block; font-size:12px; font-weight:bold; margin-bottom:4px;">お問い合わせ内容 (必須):</label>
-                    <textarea id="contactMessage" required placeholder="通報、不具合報告、要望など" style="width:100%; height:100px;"></textarea>
-                </div>
-                <div style="display:flex; justify-content:flex-end; gap:8px;">
-                    <button type="button" class="btn" id="btnCloseContactModal">キャンセル</button>
-                    <button type="submit" class="btn btn-contact" id="btnSubmitContact">送信する</button>
-                </div>
-            </form>
-        </div>
-    </div>
-
     <div id="anchorPreviewPopup"></div>
 
     <div id="newPostsBar" class="hidden">
@@ -592,12 +550,12 @@
 
     <script>
         const ADMIN_PASSWORD = "sdkousaku321564";
-        const SITE_PASSWORD = "冷笑系321"; // 🔑 入室用パスワード
         let isAdmin = localStorage.getItem('bbs_is_admin') === 'true';
 
+        // ※ Supabase設定 (実際のProject URLとAnon Keyを入力してください)
         const SUPABASE_URL = "https://iustcqynphestdbqjpiu.supabase.co"; 
         const SUPABASE_KEY = "sb_publishable_8GQRZs0KpN3ByPfINhVDFg_j9jMUhPs";
-        const _supabase = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+        const _supabase = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
 
         if (!localStorage.getItem('bbs_user_secret')) {
             localStorage.setItem('bbs_user_secret', Math.random().toString(36).substring(2, 12).toUpperCase() + Math.random().toString(36).substring(2, 12).toUpperCase());
@@ -606,84 +564,6 @@
 
         let ngWords = JSON.parse(localStorage.getItem('bbs_ng_words') || '[]');
         let ngIds = JSON.parse(localStorage.getItem('bbs_ng_ids') || '[]');
-
-        function getMyDisplayID() {
-            const dateObj = new Date();
-            const yyyymmdd = `${dateObj.getFullYear()}-${String(dateObj.getMonth() + 1).padStart(2, '0')}-${String(dateObj.getDate()).padStart(2, '0')}`;
-            const salt = yyyymmdd + userSecret + "global";
-            let hash = 2166136261;
-            for (let i = 0; i < salt.length; i++) { hash ^= salt.charCodeAt(i); hash = Math.imul(hash, 16777619); }
-            return Math.abs(hash).toString(36).substring(0, 8).toUpperCase();
-        }
-
-        // --- 🔒 アクセス＆認証チェック機能 ---
-        function checkSiteAccessAndAuth() {
-            const myId = getMyDisplayID();
-
-            // 1. NG ID チェック
-            if (!isAdmin && ngIds.includes(myId)) {
-                document.body.innerHTML = `
-                    <div style="text-align:center; padding:50px; font-family:sans-serif;">
-                        <h2 style="color:red;">🚫 アクセス制限中</h2>
-                        <p>あなたのアカウント (ID: <b>${myId}</b>) は管理者により利用が制限されています。</p>
-                        <p style="font-size:12px; color:#666;">※管理者によるNG解除、またはIDの変更日時まで閲覧・アクセスができません。</p>
-                    </div>
-                `;
-                return false;
-            }
-
-            // 2. ペナルティロック時間のチェック
-            const lockUntil = parseInt(localStorage.getItem('bbs_lock_until') || '0', 10);
-            const now = Date.now();
-            if (now < lockUntil) {
-                const remainingSec = Math.ceil((lockUntil - now) / 1000);
-                document.body.innerHTML = `
-                    <div style="text-align:center; padding:50px; font-family:sans-serif;">
-                        <h2 style="color:red;">⏳ アクセス一時制限中</h2>
-                        <p>パスワード入力試行エラーのペナルティ期間中です。</p>
-                        <p style="font-size:18px; font-weight:bold; color:#CC0000;">解除まであと ${remainingSec} 秒</p>
-                        <button onclick="location.reload();" class="btn" style="margin-top:10px;">🔄 画面を更新する</button>
-                    </div>
-                `;
-                return false;
-            }
-
-            // 3. 入室パスワードチェック
-            if (sessionStorage.getItem('bbs_authenticated') === 'true') {
-                return true;
-            }
-
-            let attempts = parseInt(localStorage.getItem('bbs_pwd_attempts') || '0', 10);
-            const inputPass = prompt(`🔑 サイト閲覧用のパスワードを入力してください:\n(ミス回数: ${attempts}回)`);
-
-            if (inputPass === SITE_PASSWORD) {
-                localStorage.setItem('bbs_pwd_attempts', '0');
-                sessionStorage.setItem('bbs_authenticated', 'true');
-                alert("⭕ 認証に成功しました。");
-                return true;
-            } else if (inputPass !== null) {
-                attempts += 1;
-                localStorage.setItem('bbs_pwd_attempts', attempts.toString());
-                
-                // ミスに応じたペナルティ時間を追加 (失敗回数 × 30秒)
-                const penaltySeconds = attempts * 30;
-                const newLockUntil = Date.now() + (penaltySeconds * 1000);
-                localStorage.setItem('bbs_lock_until', newLockUntil.toString());
-
-                alert(`❌ パスワードが間違っています。\nペナルティとして ${penaltySeconds} 秒間アクセスを遮断します。`);
-                location.reload();
-                return false;
-            } else {
-                document.body.innerHTML = `
-                    <div style="text-align:center; padding:50px; font-family:sans-serif;">
-                        <h2>🔑 パスワード認証が必要です</h2>
-                        <p>正しいパスワードを入力しないとコンテンツを閲覧できません。</p>
-                        <button onclick="location.reload();" class="btn">再試行する</button>
-                    </div>
-                `;
-                return false;
-            }
-        }
 
         document.getElementById('ngWordsInput').value = ngWords.join(', ');
         document.getElementById('ngIdsInput').value = ngIds.join(', ');
@@ -738,14 +618,11 @@
                 document.getElementById('btnAdminLogin').classList.add('hidden');
                 document.getElementById('btnAdminLogout').classList.remove('hidden');
                 document.getElementById('adminNgPanel').classList.remove('hidden');
-                document.getElementById('btnOpenContactModal').classList.add('hidden');
-                fetchInquiries();
             } else {
                 document.getElementById('adminStatusBadge').classList.add('hidden');
                 document.getElementById('btnAdminLogin').classList.remove('hidden');
                 document.getElementById('btnAdminLogout').classList.add('hidden');
                 document.getElementById('adminNgPanel').classList.add('hidden');
-                document.getElementById('btnOpenContactModal').classList.remove('hidden');
             }
         }
 
@@ -753,99 +630,6 @@
         document.getElementById('btnAdminLogout').addEventListener('click', () => {
             setAdminMode(false);
             alert("ログアウトしました。");
-        });
-
-        // 📩 お問い合わせ機能の実装
-        const contactModal = document.getElementById('contactModal');
-        document.getElementById('btnOpenContactModal').addEventListener('click', () => {
-            contactModal.style.display = 'flex';
-        });
-        document.getElementById('btnCloseContactModal').addEventListener('click', () => {
-            contactModal.style.display = 'none';
-        });
-
-        document.getElementById('contactForm').addEventListener('submit', async (e) => {
-            e.preventDefault();
-            const name = document.getElementById('contactName').value.trim() || '匿名';
-            const message = document.getElementById('contactMessage').value.trim();
-            if (!message) return;
-
-            const btn = document.getElementById('btnSubmitContact');
-            btn.disabled = true;
-            btn.innerText = '送信中...';
-
-            try {
-                const { error } = await _supabase.from('inquiries').insert([{
-                    name: name,
-                    message: message,
-                    user_secret: userSecret
-                }]);
-                if (error) {
-                    await _supabase.from('posts').insert([{
-                        name: `[お問い合わせ] ${name}`,
-                        subject: "管理者へのお問い合わせ",
-                        message: message,
-                        thread_id: "admin-inquiries-log",
-                        creator_secret: userSecret
-                    }]);
-                }
-                alert("✉️ 管理者にお問い合わせを送信しました。");
-                document.getElementById('contactForm').reset();
-                contactModal.style.display = 'none';
-            } catch(err) {
-                alert("送信に失敗しました。");
-            } finally {
-                btn.disabled = false;
-                btn.innerText = '送信する';
-            }
-        });
-
-        async function fetchInquiries() {
-            const container = document.getElementById('inquiriesListContainer');
-            try {
-                let { data, error } = await _supabase.from('inquiries').select('*').order('created_at', { ascending: false });
-                let isPostFallback = false;
-                if (error || !data) {
-                    const res = await _supabase.from('posts').select('*').eq('thread_id', 'admin-inquiries-log').order('created_at', { ascending: false });
-                    data = res.data || [];
-                    isPostFallback = true;
-                }
-                if (data.length === 0) {
-                    container.innerHTML = '<div style="font-size:12px; color:#666;">届いたお問い合わせはありません。</div>';
-                    return;
-                }
-                let html = '';
-                data.forEach(item => {
-                    const date = new Date(item.created_at).toLocaleString('ja-JP');
-                    html += `
-                        <div class="inquiry-item">
-                            <div style="display:flex; justify-content:space-between; align-items:center;">
-                                <div><b>差出人:</b> ${escapeHtml(item.name)} <span style="color:#888; font-size:11px;">(${date})</span></div>
-                                <button class="btn btn-delete-inquiry" data-id="${item.id}" data-fallback="${isPostFallback}" style="color:red; font-size:11px; padding:2px 6px;">🗑️ 削除</button>
-                            </div>
-                            <div style="margin-top:4px; white-space:pre-wrap;">${escapeHtml(item.message)}</div>
-                        </div>
-                    `;
-                });
-                container.innerHTML = html;
-            } catch(e) {
-                container.innerHTML = '<div>取得できませんでした。</div>';
-            }
-        }
-
-        document.getElementById('inquiriesListContainer').addEventListener('click', async (e) => {
-            if (e.target.classList.contains('btn-delete-inquiry')) {
-                const id = e.target.getAttribute('data-id');
-                const isFallback = e.target.getAttribute('data-fallback') === 'true';
-                if (confirm("このお問い合わせメッセージを削除しますか？")) {
-                    if (isFallback) {
-                        await _supabase.from('posts').delete().eq('id', id);
-                    } else {
-                        await _supabase.from('inquiries').delete().eq('id', id);
-                    }
-                    fetchInquiries();
-                }
-            }
         });
 
         function applyStyleToEditor(editorId, command, value) {
@@ -921,6 +705,7 @@
         }
 
         async function uploadFileToStorage(file) {
+            if (!_supabase) throw new Error("Supabaseが初期化されていません。");
             const fileExt = file.name.split('.').pop();
             const fileName = `${Date.now()}_${Math.random().toString(36).substring(2, 7)}.${fileExt}`;
             const filePath = `uploads/${fileName}`;
@@ -946,16 +731,14 @@
         }
 
         document.getElementById('mediaFile').addEventListener('change', async function(e) {
+            clearAttachments();
             const file = e.target.files[0];
-            if (!file) {
-                clearAttachments();
-                return;
-            }
+            if (!file) return;
 
-            const MAX_FILE_SIZE = 50 * 1024 * 1024;
+            const MAX_FILE_SIZE = 30 * 1024 * 1024;
             if (file.size > MAX_FILE_SIZE) {
-                alert("⚠️ ファイルサイズが大きすぎます（最大 50MB まで）。");
-                clearAttachments();
+                alert("⚠️ ファイルサイズが大きすぎます（最大 30MB まで）。");
+                e.target.value = "";
                 return;
             }
 
@@ -965,20 +748,20 @@
                 const duration = await checkVideoDuration(file);
                 if (duration > 35.5) {
                     alert(`⚠️ 動画の長さが長すぎます（${Math.round(duration)}秒）。\n【35秒以内】の動画を選択してください。`);
-                    clearAttachments();
+                    e.target.value = "";
                     return;
                 }
             }
 
             pendingFileToUpload = file;
             previewEl.style.color = '#008000';
-            previewEl.innerHTML = `📎 添付選択中: ${escapeHtml(file.name)} (${(file.size / (1024 * 1024)).toFixed(1)}MB)`;
+            previewEl.innerHTML = `📎 添付準備完了: ${escapeHtml(file.name)} (${(file.size / (1024 * 1024)).toFixed(1)}MB)`;
         });
 
         async function startCamera(facingMode, forVideo = false) {
-            stopCamera(); stopAudio();
+            stopCamera(); stopAudio(); clearAttachments();
             try {
-                const videoConstraints = { facingMode: facingMode, width: { ideal: 3840 }, height: { ideal: 2160 } };
+                const videoConstraints = { facingMode: facingMode, width: { ideal: 1920 }, height: { ideal: 1080 } };
                 cameraStream = await navigator.mediaDevices.getUserMedia({ video: videoConstraints, audio: forVideo });
                 const videoEl = document.getElementById('webcam');
                 videoEl.srcObject = cameraStream; videoEl.muted = !forVideo;
@@ -1012,20 +795,19 @@
                 document.getElementById('attachmentPreview').style.color = '#008000';
                 document.getElementById('attachmentPreview').innerHTML = "📸 撮影した写真をセットしました";
                 stopCamera();
-            }, 'image/jpeg', 0.95);
+            }, 'image/jpeg', 0.9);
         });
 
         document.getElementById('btnStartVideoRec').addEventListener('click', () => {
             chunks = [];
-            const options = { videoBitsPerSecond: 25000000 };
-            try { mediaRecorder = new MediaRecorder(cameraStream, options); } catch(e) { mediaRecorder = new MediaRecorder(cameraStream); }
+            try { mediaRecorder = new MediaRecorder(cameraStream, { videoBitsPerSecond: 6000000 }); } catch(e) { mediaRecorder = new MediaRecorder(cameraStream); }
             
             mediaRecorder.ondataavailable = e => chunks.push(e.data);
             mediaRecorder.onstop = () => {
                 const blob = new Blob(chunks, { type: 'video/mp4' });
                 pendingFileToUpload = new File([blob], `video_${Date.now()}.mp4`, { type: 'video/mp4' });
                 document.getElementById('attachmentPreview').style.color = '#008000';
-                document.getElementById('attachmentPreview').innerHTML = "🎥 4K録画完了（動画をセットしました）";
+                document.getElementById('attachmentPreview').innerHTML = "🎥 録画完了（動画をセットしました）";
                 stopCamera();
             };
             mediaRecorder.start();
@@ -1034,7 +816,7 @@
             recordSeconds = 0;
             recordInterval = setInterval(() => {
                 recordSeconds++;
-                document.getElementById('recTimer').innerText = `🔴 4K REC: ${recordSeconds}秒 / 35秒`;
+                document.getElementById('recTimer').innerText = `🔴 REC: ${recordSeconds}秒 / 35秒`;
                 if (recordSeconds >= 35) stopVideoRecording();
             }, 1000);
         });
@@ -1044,13 +826,13 @@
         function stopCamera() { clearInterval(recordInterval); if(cameraStream){ cameraStream.getTracks().forEach(t=>t.stop()); cameraStream=null; } document.getElementById('cameraArea').classList.add('hidden'); }
 
         document.getElementById('btnStartAudioCapture').addEventListener('click', async () => {
-            stopCamera(); stopAudio();
+            stopCamera(); stopAudio(); clearAttachments();
             try {
                 audioStream = await navigator.mediaDevices.getUserMedia({ audio: true });
                 document.getElementById('audioArea').classList.remove('hidden');
                 document.getElementById('btnAudioStart').classList.remove('hidden');
                 document.getElementById('btnAudioStop').classList.add('hidden');
-            } catch(e) { alert("マイクの起動に失敗しました。"); }
+            } catch(e) { alert("マイク起動失敗"); }
         });
 
         document.getElementById('btnAudioStart').addEventListener('click', () => {
@@ -1085,6 +867,7 @@
         imgModal.addEventListener('click', () => imgModal.style.display = "none");
 
         async function updateReaction(postId, clickedType) {
+            if (!_supabase) return;
             const { data, error } = await _supabase.from('posts').select('likes, dislikes').eq('id', postId).single();
             if (error || !data) return;
 
@@ -1116,51 +899,63 @@
         document.getElementById('threadSortSelect').addEventListener('change', fetchThreads);
 
         async function fetchThreads() {
-            const { data, error } = await _supabase.from('posts').select('id, thread_id, subject, created_at').order('id', { ascending: true });
-            if (error) return;
-
-            const threadMap = {};
-            data.forEach(post => {
-                const tId = post.thread_id;
-                if (tId === 'admin-inquiries-log') return;
-                if (!threadMap[tId]) {
-                    threadMap[tId] = { id: tId, title: post.subject || "無題のスレッド", count: 0, createdAt: new Date(post.created_at), updatedAt: new Date(post.created_at) };
-                }
-                threadMap[tId].count++;
-                const postDate = new Date(post.created_at);
-                if (postDate > threadMap[tId].updatedAt) threadMap[tId].updatedAt = postDate;
-            });
-
-            let threadList = Object.values(threadMap);
-
-            const keyword = document.getElementById('threadSearchInput').value.trim().toLowerCase();
-            if (keyword) {
-                threadList = threadList.filter(t => t.title.toLowerCase().includes(keyword));
-            }
-
-            const sortBy = document.getElementById('threadSortSelect').value;
-            if (sortBy === 'count') {
-                threadList.sort((a, b) => b.count - a.count);
-            } else if (sortBy === 'created') {
-                threadList.sort((a, b) => b.createdAt - a.createdAt);
-            } else {
-                threadList.sort((a, b) => b.updatedAt - a.updatedAt);
-            }
-
             const container = document.getElementById('threadList');
-            if (threadList.length === 0) {
-                container.innerHTML = '<div>該当するスレッドがありません。</div>';
+            if (!_supabase) {
+                container.innerHTML = `<div class="error-msg">⚠️ Supabase SDKの初期化に失敗しています。</div>`;
                 return;
             }
 
-            let htmlBuf = "";
-            threadList.forEach(t => {
-                const isMax = t.count >= 1000 ? ' <span style="color:red; font-weight:bold;">[1000満スレ]</span>' : '';
-                const adminDeleteBtn = isAdmin ? `<button class="btn admin-delete-btn admin-delete-thread-btn" data-threadid="${t.id}">🗑️ スレ全削除</button>` : '';
-                htmlBuf += `<div class="thread-list-item"><span class="thread-link" data-id="${t.id}">■ ${escapeHtml(t.title)} (${t.count})${isMax}</span>${adminDeleteBtn}</div>`;
-            });
+            try {
+                const { data, error } = await _supabase.from('posts').select('id, thread_id, subject, created_at').order('id', { ascending: true });
+                if (error) {
+                    container.innerHTML = `<div class="error-msg">⚠️ データベースエラー: ${escapeHtml(error.message)}</div>`;
+                    return;
+                }
 
-            if (container.innerHTML !== htmlBuf) container.innerHTML = htmlBuf;
+                const threadMap = {};
+                (data || []).forEach(post => {
+                    const tId = post.thread_id;
+                    if (!tId) return;
+                    if (!threadMap[tId]) {
+                        threadMap[tId] = { id: tId, title: post.subject || "無題のスレッド", count: 0, createdAt: new Date(post.created_at), updatedAt: new Date(post.created_at) };
+                    }
+                    threadMap[tId].count++;
+                    const postDate = new Date(post.created_at);
+                    if (postDate > threadMap[tId].updatedAt) threadMap[tId].updatedAt = postDate;
+                });
+
+                let threadList = Object.values(threadMap);
+
+                const keyword = document.getElementById('threadSearchInput').value.trim().toLowerCase();
+                if (keyword) {
+                    threadList = threadList.filter(t => t.title.toLowerCase().includes(keyword));
+                }
+
+                const sortBy = document.getElementById('threadSortSelect').value;
+                if (sortBy === 'count') {
+                    threadList.sort((a, b) => b.count - a.count);
+                } else if (sortBy === 'created') {
+                    threadList.sort((a, b) => b.createdAt - a.createdAt);
+                } else {
+                    threadList.sort((a, b) => b.updatedAt - a.updatedAt);
+                }
+
+                if (threadList.length === 0) {
+                    container.innerHTML = '<div>スレッドがありません。上部から新しく作成してください。</div>';
+                    return;
+                }
+
+                let htmlBuf = "";
+                threadList.forEach(t => {
+                    const isMax = t.count >= 1000 ? ' <span style="color:red; font-weight:bold;">[1000満スレ]</span>' : '';
+                    const adminDeleteBtn = isAdmin ? `<button class="btn admin-delete-btn admin-delete-thread-btn" data-threadid="${t.id}">🗑️ スレ全削除</button>` : '';
+                    htmlBuf += `<div class="thread-list-item"><span class="thread-link" data-id="${t.id}">■ ${escapeHtml(t.title)} (${t.count})${isMax}</span>${adminDeleteBtn}</div>`;
+                });
+
+                if (container.innerHTML !== htmlBuf) container.innerHTML = htmlBuf;
+            } catch (err) {
+                container.innerHTML = `<div class="error-msg">⚠️ 接続エラー: ${escapeHtml(err.message)}</div>`;
+            }
         }
 
         function getThreadByteSize(data) {
@@ -1172,142 +967,160 @@
         }
 
         async function renderActiveThread(forceFullReRender = false) {
-            if (!activeThreadId) return;
+            if (!activeThreadId || !_supabase) return;
             const targetThreadId = activeThreadId;
 
-            const { data, error } = await _supabase.from('posts').select('*').eq('thread_id', targetThreadId).order('id', { ascending: true });
-            if (targetThreadId !== activeThreadId || error || !data || data.length === 0) return;
-
-            if (forceFullReRender) {
-                renderedPostsMap.clear();
-                document.getElementById('resContainer').innerHTML = "";
-            }
-
-            const resCount = data.length;
-            const byteSize = getThreadByteSize(data);
-
-            const firstPost = data[0];
-            document.getElementById('activeThreadTitle').innerText = firstPost.subject || "無題のスレッド";
-            document.getElementById('threadStats').innerText = `(${byteSize} / ${resCount}レス)`;
-            document.getElementById('btnDeleteThread').classList.toggle('hidden', !isAdmin && (firstPost.creator_secret !== userSecret));
-
-            const postFormBox = document.getElementById('postFormBox');
-            const closedNotice = document.getElementById('threadClosedNotice');
-            if (resCount >= 1000) {
-                postFormBox.classList.add('hidden');
-                closedNotice.classList.remove('hidden');
-            } else {
-                postFormBox.classList.remove('hidden');
-                closedNotice.classList.add('hidden');
-            }
-
-            if (currentPostsData.length > 0 && data.length > currentPostsData.length) {
-                const diff = data.length - currentPostsData.length;
-                const isNearBottom = (window.innerHeight + window.scrollY) >= (document.body.offsetHeight - 300);
-                if (!isNearBottom) {
-                    unreadNewPostsCount += diff;
-                    document.getElementById('newPostsCount').innerText = unreadNewPostsCount;
-                    document.getElementById('newPostsBar').classList.remove('hidden');
+            try {
+                const { data, error } = await _supabase.from('posts').select('*').eq('thread_id', targetThreadId).order('id', { ascending: true });
+                if (targetThreadId !== activeThreadId) return;
+                
+                if (error) {
+                    document.getElementById('resContainer').innerHTML = `<div class="error-msg">エラー: ${escapeHtml(error.message)}</div>`;
+                    return;
                 }
-            }
-            currentPostsData = data;
+                if (!data || data.length === 0) {
+                    document.getElementById('resContainer').innerHTML = `<div>投稿がありません。</div>`;
+                    return;
+                }
 
-            const userReactions = getUserReactions();
-            const container = document.getElementById('resContainer');
-            const fragment = document.createDocumentFragment();
+                if (forceFullReRender) {
+                    renderedPostsMap.clear();
+                    document.getElementById('resContainer').innerHTML = "";
+                }
 
-            data.forEach((res, index) => {
-                const resNum = index + 1;
-                const isOp = (res.creator_secret === userSecret);
-                const displayID = getDisplayIDForPost(res);
+                const resCount = data.length;
+                const byteSize = getThreadByteSize(data);
 
-                let isNg = false;
-                if (!isAdmin) {
+                const firstPost = data[0];
+                document.getElementById('activeThreadTitle').innerText = firstPost.subject || "無題のスレッド";
+                document.getElementById('threadStats').innerText = `(${byteSize} / ${resCount}レス)`;
+                document.getElementById('btnDeleteThread').classList.toggle('hidden', !isAdmin && (firstPost.creator_secret !== userSecret));
+
+                const postFormBox = document.getElementById('postFormBox');
+                const closedNotice = document.getElementById('threadClosedNotice');
+                if (resCount >= 1000) {
+                    postFormBox.classList.add('hidden');
+                    closedNotice.classList.remove('hidden');
+                } else {
+                    postFormBox.classList.remove('hidden');
+                    closedNotice.classList.add('hidden');
+                }
+
+                if (currentPostsData.length > 0 && data.length > currentPostsData.length) {
+                    const diff = data.length - currentPostsData.length;
+                    const isNearBottom = (window.innerHeight + window.scrollY) >= (document.body.offsetHeight - 300);
+                    if (!isNearBottom) {
+                        unreadNewPostsCount += diff;
+                        document.getElementById('newPostsCount').innerText = unreadNewPostsCount;
+                        document.getElementById('newPostsBar').classList.remove('hidden');
+                    }
+                }
+                currentPostsData = data;
+
+                const userReactions = getUserReactions();
+                const container = document.getElementById('resContainer');
+                const fragment = document.createDocumentFragment();
+
+                data.forEach((res, index) => {
+                    const resNum = index + 1;
+                    const isOp = (res.creator_secret === userSecret);
+                    const displayID = getDisplayIDForPost(res);
+
+                    let isNg = false;
                     if (ngIds.includes(displayID)) isNg = true;
                     if (!isNg && ngWords.length > 0) {
                         const plainMsg = res.message ? res.message.replace(/<[^>]+>/g, '') : '';
                         if (ngWords.some(word => plainMsg.includes(word))) isNg = true;
                     }
-                }
 
-                const likesCount = res.likes || 0;
-                const dislikesCount = res.dislikes || 0;
-                const userReaction = userReactions[res.id] || null;
+                    const likesCount = res.likes || 0;
+                    const dislikesCount = res.dislikes || 0;
+                    const userReaction = userReactions[res.id] || null;
 
-                const postStateHash = `${res.id}_${res.name}_${res.message}_${res.subject}_${res.is_deleted}_${res.is_edited}_${likesCount}_${dislikesCount}_${userReaction}_${isNg}_${isAdmin}`;
+                    const postStateHash = `${res.id}_${res.message}_${res.subject}_${res.is_deleted}_${res.is_edited}_${likesCount}_${dislikesCount}_${userReaction}_${isNg}`;
 
-                if (renderedPostsMap.has(res.id) && renderedPostsMap.get(res.id) === postStateHash) {
-                    return;
-                }
-
-                let media = "";
-                if (res.image) media = `<img src="${res.image}" class="uploaded-img" loading="lazy">`;
-                else if (res.video) media = `<video src="${res.video}" class="uploaded-video" controls></video>`;
-                else if (res.audio) media = `<audio src="${res.audio}" class="uploaded-audio" controls></audio>`;
-
-                let link = res.link_url ? `<div class="res-attached-link">🔗 <b>リンク:</b> <a href="${escapeHtml(res.link_url)}" target="_blank">${escapeHtml(res.link_title || res.link_url)}</a></div>` : '';
-                let ytEmbeds = (res.is_deleted || isNg) ? '' : parseYouTubeEmbeds(res.message);
-                let editedLabel = res.is_edited ? `<span class="edited-tag">(訂正済)</span>` : '';
-
-                let actions = "";
-                if (!res.is_deleted && resCount < 1000) {
-                    if (isOp) {
-                        actions += `<button class="btn edit-btn" data-id="${res.id}" data-resnum="${resNum}">✍️ 訂正</button>`;
-                        actions += `<button class="btn delete-btn" data-id="${res.id}">🗑️ 削除</button>`;
-                    } else if (isAdmin) {
-                        actions += `<button class="btn admin-delete-btn delete-btn" data-id="${res.id}">🗑️ 【管理者】削除</button>`;
+                    if (renderedPostsMap.has(res.id) && renderedPostsMap.get(res.id) === postStateHash) {
+                        return;
                     }
+
+                    let media = "";
+                    if (res.image) media = `<img src="${res.image}" class="uploaded-img" loading="lazy">`;
+                    else if (res.video) media = `<video src="${res.video}" class="uploaded-video" controls></video>`;
+                    else if (res.audio) media = `<audio src="${res.audio}" class="uploaded-audio" controls></audio>`;
+
+                    let link = res.link_url ? `<div class="res-attached-link">🔗 <b>リンク:</b> <a href="${escapeHtml(res.link_url)}" target="_blank">${escapeHtml(res.link_title || res.link_url)}</a></div>` : '';
+                    let ytEmbeds = (res.is_deleted || isNg) ? '' : parseYouTubeEmbeds(res.message);
+                    let editedLabel = res.is_edited ? `<span class="edited-tag">(訂正済)</span>` : '';
+
+                    let actions = "";
+                    if (!res.is_deleted && resCount < 1000) {
+                        if (isOp) {
+                            actions += `<button class="btn edit-btn" data-id="${res.id}" data-resnum="${resNum}">✍️ 訂正</button>`;
+                            actions += `<button class="btn delete-btn" data-id="${res.id}">🗑️ 削除</button>`;
+                        } else if (isAdmin) {
+                            actions += `<button class="btn admin-delete-btn delete-btn" data-id="${res.id}">🗑️ 【管理者】削除</button>`;
+                        }
+                    }
+
+                    const dateObj = new Date(res.created_at);
+                    const days = ['日', '月', '火', '水', '木', '金', '土'];
+                    const dateStr = `${dateObj.getFullYear()}/${String(dateObj.getMonth() + 1).padStart(2, '0')}/${String(dateObj.getDate()).padStart(2, '0')}(${days[dateObj.getDay()]}) ${String(dateObj.getHours()).padStart(2, '0')}:${String(dateObj.getMinutes()).padStart(2, '0')}:${String(dateObj.getSeconds()).padStart(2, '0')}`;
+
+                    const likeActiveClass = userReaction === 'like' ? 'active' : '';
+                    const dislikeActiveClass = userReaction === 'dislike' ? 'active' : '';
+
+                    let bodyContent = "";
+                    if (res.is_deleted) {
+                        bodyContent = "（削除されました）";
+                    } else if (isNg) {
+                        bodyContent = `<span class="ng-masked">*** (管理者設定のNGフィルターにより非表示) ***</span>`;
+                    } else {
+                        bodyContent = sanitizeAndFormatHtml(res.message);
+                    }
+
+                    const resHtml = `
+                        <div class="res-header">
+                            <span class="res-number">${resNum}</span> ：
+                            <span class="res-name">${escapeHtml(res.name)}</span> ：
+                            <span class="res-date-id">${dateStr} ID:${displayID}</span>
+                            ${editedLabel}
+                        </div>
+                        <div class="res-body">
+                            ${resNum > 1 && res.subject ? `<span class="res-subject">${escapeHtml(res.subject)}</span><br><br>` : ''}
+                            <div>${bodyContent}</div>
+                            ${ytEmbeds}
+                            ${(res.is_deleted || isNg) ? '' : link}
+                            ${(res.is_deleted || isNg) ? '' : media}
+                        </div>
+                        <div class="res-actions">
+                            ${resCount < 1000 ? `<button class="btn reply-btn" data-resnum="${resNum}">返信</button>` : ''}
+                            ${!res.is_deleted ? `
+                                <button class="btn btn-like like-btn ${likeActiveClass}" data-id="${res.id}">👍 ${likesCount}</button>
+                                <button class="btn btn-dislike dislike-btn ${dislikeActiveClass}" data-id="${res.id}">👎 ${dislikesCount}</button>
+                            ` : ''}
+                            ${actions}
+                        </div>
+                    `;
+
+                    const existingElem = document.getElementById(`res-${res.id}`);
+                    if (existingElem) {
+                        existingElem.innerHTML = resHtml;
+                    } else {
+                        const wrapperDiv = document.createElement('div');
+                        wrapperDiv.className = 'res';
+                        wrapperDiv.id = `res-${res.id}`;
+                        wrapperDiv.innerHTML = resHtml;
+                        fragment.appendChild(wrapperDiv);
+                    }
+
+                    renderedPostsMap.set(res.id, postStateHash);
+                });
+
+                if (fragment.children.length > 0) {
+                    container.appendChild(fragment);
                 }
-
-                const dateObj = new Date(res.created_at);
-                const days = ['日', '月', '火', '水', '木', '金', '土'];
-                const dateStr = `${dateObj.getFullYear()}/${String(dateObj.getMonth() + 1).padStart(2, '0')}/${String(dateObj.getDate()).padStart(2, '0')}(${days[dateObj.getDay()]}) ${String(dateObj.getHours()).padStart(2, '0')}:${String(dateObj.getMinutes()).padStart(2, '0')}:${String(dateObj.getSeconds()).padStart(2, '0')}`;
-
-                const likeActiveClass = userReaction === 'like' ? 'active' : '';
-                const dislikeActiveClass = userReaction === 'dislike' ? 'active' : '';
-
-                let bodyContent = "";
-                if (res.is_deleted) {
-                    bodyContent = "（削除されました）";
-                } else if (isNg) {
-                    bodyContent = `<span class="ng-masked">*** (管理者設定のNGフィルターにより非表示) ***</span>`;
-                } else {
-                    bodyContent = sanitizeAndFormatHtml(res.message);
-                }
-
-                const resHtml = `
-                    <div class="res-header">
-                        <span class="res-number">${resNum}</span> ：
-                        <span class="res-name">${escapeHtml(res.name)}</span> ：
-                        <span class="res-date-id">${dateStr} ID:${displayID}</span>
-                        ${editedLabel}
-                    </div>
-                    <div class="res-body">
-                        ${resNum > 1 && res.subject ? `<span class="res-subject">${escapeHtml(res.subject)}</span><br><br>` : ''}
-                        <div>${bodyContent}</div>
-                        ${ytEmbeds}
-                        ${(res.is_deleted || isNg) ? '' : link}
-                        ${(res.is_deleted || isNg) ? '' : media}
-                    </div>
-            
-                `;
-
-                const existingElem = document.getElementById(`res-${res.id}`);
-                if (existingElem) {
-                    existingElem.innerHTML = resHtml;
-                } else {
-                    const wrapperDiv = document.createElement('div');
-                    wrapperDiv.className = 'res';
-                    wrapperDiv.id = `res-${res.id}`;
-                    wrapperDiv.innerHTML = resHtml;
-                    fragment.appendChild(wrapperDiv);
-                }
-
-                renderedPostsMap.set(res.id, postStateHash);
-            });
-
-            if (fragment.children.length > 0) {
-                container.appendChild(fragment);
+            } catch (err) {
+                console.error(err);
             }
         }
 
@@ -1396,7 +1209,6 @@
 
                 if (editId) {
                     const updateData = {
-                        name: document.getElementById('name').value.trim() || "名無しさん",
                         message: messageHtml,
                         subject: document.getElementById('subject').value.trim(),
                         is_edited: true,
@@ -1426,7 +1238,7 @@
                     document.getElementById('editorBody').innerHTML = "";
                 }
             } catch (err) {
-                alert("送信またはファイルのアップロードに失敗しました。");
+                alert("送信またはファイルのアップロードに失敗しました: " + err.message);
             } finally {
                 btnSubmit.disabled = false;
                 btnSubmit.innerText = "書き込む";
@@ -1506,17 +1318,22 @@
         document.getElementById('createThreadForm').addEventListener('submit', async function(e) {
             e.preventDefault();
             const newThreadId = 'thread-' + Date.now();
-            await _supabase.from('posts').insert([{
-                name: document.getElementById('creatorName').value.trim() || "名無しさん",
-                subject: document.getElementById('newThreadTitle').value.trim(),
-                message: document.getElementById('firstMessage').innerHTML.trim(),
-                thread_id: newThreadId,
-                creator_secret: userSecret,
-                link_url: document.getElementById('threadLinkUrl').value.trim(),
-                link_title: document.getElementById('threadLinkTitle').value.trim()
-            }]);
-            this.reset(); document.getElementById('firstMessage').innerHTML = "";
-            activeThreadId = newThreadId; window.location.hash = newThreadId; showScreen('thread');
+            try {
+                const { error } = await _supabase.from('posts').insert([{
+                    name: document.getElementById('creatorName').value.trim() || "名無しさん",
+                    subject: document.getElementById('newThreadTitle').value.trim(),
+                    message: document.getElementById('firstMessage').innerHTML.trim(),
+                    thread_id: newThreadId,
+                    creator_secret: userSecret,
+                    link_url: document.getElementById('threadLinkUrl').value.trim(),
+                    link_title: document.getElementById('threadLinkTitle').value.trim()
+                }]);
+                if (error) throw error;
+                this.reset(); document.getElementById('firstMessage').innerHTML = "";
+                activeThreadId = newThreadId; window.location.hash = newThreadId; showScreen('thread');
+            } catch (err) {
+                alert("スレッド作成エラー: " + err.message);
+            }
         });
 
         document.getElementById('siteTitle').addEventListener('click', () => { activeThreadId = null; window.location.hash = ""; showScreen('lobby'); });
@@ -1542,18 +1359,16 @@
             }
         });
 
-        _supabase.channel('bbs-fast-realtime').on('postgres_changes', { event: '*', schema: 'public', table: 'posts' }, () => {
-            if (activeThreadId) { renderActiveThread(); } else fetchThreads();
-        }).subscribe();
+        if (_supabase) {
+            _supabase.channel('bbs-fast-realtime').on('postgres_changes', { event: '*', schema: 'public', table: 'posts' }, () => {
+                if (activeThreadId) { renderActiveThread(); } else fetchThreads();
+            }).subscribe();
+        }
 
-        setInterval(() => { if (activeThreadId) renderActiveThread(); else fetchThreads(); }, 1500);
+        setInterval(() => { if (activeThreadId) renderActiveThread(); else fetchThreads(); }, 2000);
 
         window.addEventListener('DOMContentLoaded', () => {
             updateAdminUI();
-            
-            // 🔒 アクセス制限・認証の実行
-            if (!checkSiteAccessAndAuth()) return;
-
             const hash = window.location.hash.substring(1);
             if (hash) { activeThreadId = hash; showScreen('thread'); } else showScreen('lobby');
         });
